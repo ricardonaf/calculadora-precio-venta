@@ -22,8 +22,8 @@
 body{margin:0;font:16px/1.3 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--g);color:var(--t);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:640px;margin:0 auto;padding:6px 10px 4px}
 header{display:flex;align-items:center;gap:10px;padding-bottom:4px;margin-bottom:6px;border-bottom:3px solid var(--y)}
-header img{display:block;width:88px;height:auto;flex:none}
-h1{font-size:16px;line-height:1.2;margin:0;color:var(--v)}
+header img{display:block;width:150px;height:auto;flex:none}
+h1{font-size:17px;line-height:1.2;margin:0;color:var(--v)}
 .card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:6px 10px 8px;margin-bottom:6px}
 .res select{background:#fff}
 label{display:block;font-size:11.5px;color:var(--m);margin:4px 0 1px}
@@ -32,6 +32,13 @@ input,select,button{font:inherit;font-size:15px;width:100%;padding:8px 10px;heig
 input:focus,select:focus{outline:2px solid var(--v)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .row:first-child{margin-top:0}
+.rowCosto{grid-template-columns:1.7fr 1fr;align-items:end}
+.rowCosto label{font-size:13px}
+.rowCosto #costo{height:54px;font-size:26px;font-weight:700;color:var(--v);border:2px solid var(--v)}
+.rowCosto #costo::placeholder{font-weight:400;color:#9aa3a0}
+.rowCosto #cant{height:54px}
+.rowCosto #cant::placeholder{font-size:13px}
+.rowCosto label[for=costo]{color:var(--v);font-weight:700}
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 .seg{display:flex;height:36px;border:1px solid var(--b);border-radius:9px;overflow:hidden}
 .seg button{border:0;border-radius:0;flex:1;padding:0 4px;height:100%;background:#fff;font-size:14px}
@@ -66,11 +73,11 @@ footer b{color:var(--v)}
     <div id="lista"></div>
     <div class="sel" id="sel"></div>
   </div>
-  <div class="row">
-    <div><label for="costo">Costo de compra ($)</label>
+  <div class="row rowCosto">
+    <div><label for="costo">COSTO de compra ($)</label>
       <input id="costo" inputmode="decimal" placeholder="Ej. 4.200" autocomplete="off"></div>
     <div><label for="cant">Unidades por paquete</label>
-      <input id="cant" inputmode="decimal" placeholder="1 (ya es unidad)" autocomplete="off"></div>
+      <input id="cant" inputmode="decimal" placeholder="1 = ya es unidad" autocomplete="off"></div>
   </div>
   <label>IVA: tarifa y si el costo digitado lo incluye</label>
   <div class="row2">
