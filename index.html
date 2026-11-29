@@ -28,6 +28,8 @@ label:first-child{margin-top:0}
 input,select,button{font:inherit;width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:#fff;color:var(--t)}
 input:focus,select:focus{outline:2px solid var(--v)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;align-items:stretch}
+.row2 select{height:100%}
 .seg{display:flex;border:1px solid var(--b);border-radius:10px;overflow:hidden}
 .seg button{border:0;border-radius:0;flex:1;padding:11px 6px;background:#fff;font-size:15px}
 .seg button.on{background:var(--v);color:#fff}
@@ -65,18 +67,18 @@ footer b{color:var(--v)}
 <div class="card">
   <label for="costo">Costo de compra por unidad ($)</label>
   <input id="costo" inputmode="decimal" placeholder="Ej. 4.200" autocomplete="off">
-  <label>¿El costo digitado incluye IVA?</label>
-  <div class="seg" id="segInc"><button data-v="0">Sin IVA</button><button data-v="1">Con IVA</button></div>
-  <label>¿El costo digitado incluye impoconsumo?</label>
-  <div class="seg" id="segIco"><button data-v="0">Sin impoconsumo</button><button data-v="1">Con impoconsumo</button></div>
-  <div class="row">
-    <div><label for="iva">IVA del producto</label>
-      <select id="iva"><option value="19">19 %</option><option value="5">5 %</option><option value="0">0 % (exento/excluido)</option></select></div>
-    <div><label for="ico">Impoconsumo</label>
-      <select id="ico"><option value="0">No aplica</option><option value="4">4 %</option><option value="8">8 %</option><option value="16">16 %</option></select></div>
-    <div><label for="valor" id="lblValor">Margen deseado (%)</label>
-      <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off"></div>
+  <label>IVA: tarifa del producto y si el costo digitado lo incluye</label>
+  <div class="row2">
+    <select id="iva" aria-label="Tarifa de IVA"><option value="19">IVA 19 %</option><option value="5">IVA 5 %</option><option value="0">IVA 0 % (exento/excluido)</option></select>
+    <div class="seg" id="segInc"><button data-v="0">Costo sin IVA</button><button data-v="1">Costo con IVA</button></div>
   </div>
+  <label>Impoconsumo: tarifa y si el costo digitado lo incluye</label>
+  <div class="row2">
+    <select id="ico" aria-label="Tarifa de impoconsumo"><option value="0">No aplica</option><option value="4">Impoc. 4 %</option><option value="8">Impoc. 8 %</option><option value="16">Impoc. 16 %</option></select>
+    <div class="seg" id="segIco"><button data-v="0">Costo sin impoc.</button><button data-v="1">Costo con impoc.</button></div>
+  </div>
+  <label for="valor" id="lblValor">Margen deseado (%)</label>
+  <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off">
   <label>Método de ganancia</label>
   <div class="seg" id="segMet"><button data-v="margen">Margen sobre precio</button><button data-v="markup">Markup sobre costo</button></div>
   <div class="row">
