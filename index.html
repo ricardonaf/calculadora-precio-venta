@@ -36,9 +36,9 @@ input:focus,select:focus{outline:2px solid var(--v)}
 .logo img{display:block;width:100%;height:auto}
 h1{border-bottom:3px solid var(--y);padding-bottom:6px}
 .big{font-size:38px;font-weight:700;color:var(--v);line-height:1.1}
-.kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #b7c4e6;font-size:15px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #b7c4e6;font-size:15px}
 .kv:last-child{border:0}
-.kv b{font-variant-numeric:tabular-nums}
+.kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .warn{color:var(--r);font-size:14px;margin-top:8px}
 .hint{color:var(--m);font-size:13px;margin-top:6px}
 #lista{margin-top:6px;border:1px solid var(--b);border-radius:10px;max-height:260px;overflow:auto;display:none}
@@ -159,10 +159,10 @@ function render() {
   $('aviso').textContent = r.utilidad < 0 ? 'Ojo: con este redondeo hay pérdida.' : '';
   $('pvp').textContent = COP(r.pvp);
   const kv = (a, b) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>';
-  d.innerHTML = kv('Costo sin impuestos', COP(r.costoNeto)) + kv('Precio sin impuestos', COP(r.ventaNeta)) +
-    kv('IVA', COP(r.ivaValor)) + (r.icoValor > 0 ? kv('Impoconsumo', COP(r.icoValor)) : '') + kv('Utilidad por unidad', COP(r.utilidad)) +
-    kv('Margen real', PCT(r.margenReal)) + kv('Markup real', PCT(r.markupReal)) +
-    kv('Antes de redondear', COP(r.pvpExacto));
+  d.innerHTML = kv('COSTO de compra sin impuestos', COP(r.costoNeto)) + kv('PRECIO de venta sin impuestos', COP(r.ventaNeta)) +
+    kv('IVA (sobre el PRECIO de venta)', COP(r.ivaValor)) + (r.icoValor > 0 ? kv('Impoconsumo (sobre el PRECIO de venta)', COP(r.icoValor)) : '') + kv('Utilidad por unidad (PRECIO sin impuestos − COSTO)', COP(r.utilidad)) +
+    kv('Margen real (% del PRECIO de venta)', PCT(r.margenReal)) + kv('Markup real (% sobre el COSTO)', PCT(r.markupReal)) +
+    kv('PRECIO de venta antes de redondear (con impuestos)', COP(r.pvpExacto));
 }
 
 $('iva').value = st.iva; $('ico').value = st.ico; $('valor').value = st.valor; $('paso').value = st.paso; $('dir').value = st.dir;
