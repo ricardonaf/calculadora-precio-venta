@@ -28,7 +28,8 @@ label:first-child{margin-top:0}
 input,select,button{font:inherit;width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:#fff;color:var(--t)}
 input:focus,select:focus{outline:2px solid var(--v)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row2{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;align-items:stretch}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:stretch}
+.row2 .seg button{font-size:14px;padding:8px 4px}
 .row2 select{height:100%}
 .seg{display:flex;border:1px solid var(--b);border-radius:10px;overflow:hidden}
 .seg button{border:0;border-radius:0;flex:1;padding:11px 6px;background:#fff;font-size:15px}
@@ -69,13 +70,13 @@ footer b{color:var(--v)}
   <input id="costo" inputmode="decimal" placeholder="Ej. 4.200" autocomplete="off">
   <label>IVA: tarifa del producto y si el costo digitado lo incluye</label>
   <div class="row2">
-    <select id="iva" aria-label="Tarifa de IVA"><option value="19">IVA 19 %</option><option value="5">IVA 5 %</option><option value="0">IVA 0 % (exento/excluido)</option></select>
-    <div class="seg" id="segInc"><button data-v="0">Costo sin IVA</button><button data-v="1">Costo con IVA</button></div>
+    <select id="iva" aria-label="Tarifa de IVA"><option value="19">IVA 19 %</option><option value="5">IVA 5 %</option><option value="0">IVA 0 %</option></select>
+    <div class="seg" id="segInc"><button data-v="0">Sin IVA</button><button data-v="1">Con IVA</button></div>
   </div>
   <label>Impoconsumo: tarifa y si el costo digitado lo incluye</label>
   <div class="row2">
     <select id="ico" aria-label="Tarifa de impoconsumo"><option value="0">No aplica</option><option value="4">Impoc. 4 %</option><option value="8">Impoc. 8 %</option><option value="16">Impoc. 16 %</option></select>
-    <div class="seg" id="segIco"><button data-v="0">Costo sin impoc.</button><button data-v="1">Costo con impoc.</button></div>
+    <div class="seg" id="segIco"><button data-v="0">Sin impoc.</button><button data-v="1">Con impoc.</button></div>
   </div>
   <label for="valor" id="lblValor">Margen deseado (%)</label>
   <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off">
