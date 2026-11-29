@@ -1,0 +1,5 @@
+# Contiene el catálogo del cliente (confidencial, regenerable con build-catalogo.js)
+dist/
+node_modules/
+.env
+.env.*
