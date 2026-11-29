@@ -6,6 +6,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Precio venta">
 <meta name="theme-color" content="#12307a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de precio de venta · El Agrado">
+<meta property="og:description" content="Calcula el precio de venta con margen o markup, IVA, impoconsumo y redondeo.">
+<meta property="og:image" content="https://ricardonaf.github.io/calculadora-precio-venta/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Calculadora de precio de venta · El Agrado</title>
 <style>
 :root{--v:#12307a;--vc:#e8edf8;--y:#fdc800;--rojo:#e30613;--g:#f4f5f4;--t:#1d2421;--m:#66706b;--r:#e30613;--b:#d5dbd8}
@@ -85,6 +94,7 @@ h1{border-bottom:3px solid var(--y);padding-bottom:6px}
 <p class="hint">Los ajustes (IVA, método, margen, redondeo) se recuerdan en este dispositivo. Información confidencial de El Agrado.</p>
 </main>
 
+<script src="catalogo-datos.js"></script>
 <script>
 // <calculo>
 function redondear(valor, paso, dir) {
