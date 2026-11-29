@@ -56,9 +56,13 @@ h1{border-bottom:3px solid var(--y);padding-bottom:6px}
   <input id="costo" inputmode="decimal" placeholder="Ej. 4.200" autocomplete="off">
   <label>¿El costo digitado incluye IVA?</label>
   <div class="seg" id="segInc"><button data-v="0">Sin IVA</button><button data-v="1">Con IVA</button></div>
+  <label>¿El costo digitado incluye impoconsumo?</label>
+  <div class="seg" id="segIco"><button data-v="0">Sin impoconsumo</button><button data-v="1">Con impoconsumo</button></div>
   <div class="row">
     <div><label for="iva">IVA del producto</label>
       <select id="iva"><option value="19">19 %</option><option value="5">5 %</option><option value="0">0 % (exento/excluido)</option></select></div>
+    <div><label for="ico">Impoconsumo</label>
+      <select id="ico"><option value="0">No aplica</option><option value="4">4 %</option><option value="8">8 %</option><option value="16">16 %</option></select></div>
     <div><label for="valor" id="lblValor">Margen deseado (%)</label>
       <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off"></div>
   </div>
@@ -73,7 +77,7 @@ h1{border-bottom:3px solid var(--y);padding-bottom:6px}
 </div>
 
 <div class="card res" id="res">
-  <div class="hint">Precio de venta al público (IVA incluido)</div>
+  <div class="hint">Precio de venta al público (impuestos incluidos)</div>
   <div class="big" id="pvp">—</div>
   <div id="detalle" style="margin-top:10px"></div>
   <div class="warn" id="aviso"></div>
@@ -91,13 +95,14 @@ function redondear(valor, paso, dir) {
   if (dir === 'down') return Math.floor(q + eps) * paso;
   return Math.round(q + eps) * paso;
 }
-// entrada: {costo, costoIncluyeIva, iva(0-100), metodo:'margen'|'markup', valor(%), paso, dir}
+// entrada: {costo, costoIncluyeIva, iva(0-100), ico(0-100), costoIncluyeIco, metodo:'margen'|'markup', valor(%), paso, dir}
 function calcular(e) {
   if (!(e.costo > 0)) return { error: 'Digita el costo de compra.' };
   if (!(e.valor >= 0)) return { error: 'Digita el margen o markup.' };
   if (e.metodo === 'margen' && e.valor >= 100) return { error: 'El margen debe ser menor a 100 %.' };
-  const t = (e.iva || 0) / 100;
-  const costoNeto = e.costoIncluyeIva ? e.costo / (1 + t) : e.costo;
+  const ti = (e.iva || 0) / 100, tc = (e.ico || 0) / 100;
+  const t = ti + tc; // IVA e impoconsumo se calculan sobre la misma base
+  const costoNeto = e.costo / (1 + (e.costoIncluyeIva ? ti : 0) + (e.costoIncluyeIco ? tc : 0));
   const v = e.valor / 100;
   const ventaNeta = e.metodo === 'margen' ? costoNeto / (1 - v) : costoNeto * (1 + v);
   const pvpExacto = ventaNeta * (1 + t);
@@ -106,7 +111,8 @@ function calcular(e) {
   const utilidad = ventaNetaReal - costoNeto;
   return {
     costoNeto, pvpExacto, pvp,
-    ivaValor: pvp - ventaNetaReal,
+    ivaValor: ventaNetaReal * ti,
+    icoValor: ventaNetaReal * tc,
     ventaNeta: ventaNetaReal,
     utilidad,
     margenReal: ventaNetaReal > 0 ? utilidad / ventaNetaReal * 100 : 0,
@@ -125,34 +131,34 @@ const num = (s) => { s = String(s).trim().replace(/\s/g, ''); if (!s) return NaN
 
 const KEY = 'agrado-calc-v1';
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-const st = Object.assign({ inc: 0, metodo: 'margen', valor: '', iva: '19', paso: '50', dir: 'up' }, load());
+const st = Object.assign({ inc: 0, incIco: 0, ico: '0', metodo: 'margen', valor: '', iva: '19', paso: '50', dir: 'up' }, load());
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
 function seg(id, key) {
   const bs = $(id).querySelectorAll('button');
   const paint = () => bs.forEach((b) => b.classList.toggle('on', String(st[key]) === b.dataset.v));
-  bs.forEach((b) => b.onclick = () => { st[key] = key === 'inc' ? Number(b.dataset.v) : b.dataset.v; paint(); save(); render(); });
+  bs.forEach((b) => b.onclick = () => { st[key] = (key === 'inc' || key === 'incIco') ? Number(b.dataset.v) : b.dataset.v; paint(); save(); render(); });
   paint();
 }
 function render() {
   $('lblValor').textContent = st.metodo === 'margen' ? 'Margen deseado (% del precio)' : 'Markup deseado (% sobre costo)';
-  const r = calcular({ costo: num($('costo').value), costoIncluyeIva: !!st.inc, iva: Number($('iva').value),
+  const r = calcular({ costo: num($('costo').value), costoIncluyeIva: !!st.inc, iva: Number($('iva').value), costoIncluyeIco: !!st.incIco, ico: Number($('ico').value),
     metodo: st.metodo, valor: num($('valor').value), paso: Number($('paso').value), dir: $('dir').value });
   const d = $('detalle');
   if (r.error) { $('pvp').textContent = '—'; d.innerHTML = ''; $('aviso').textContent = $('costo').value || $('valor').value ? r.error : ''; return; }
   $('aviso').textContent = r.utilidad < 0 ? 'Ojo: con este redondeo hay pérdida.' : '';
   $('pvp').textContent = COP(r.pvp);
   const kv = (a, b) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>';
-  d.innerHTML = kv('Costo sin IVA', COP(r.costoNeto)) + kv('Precio sin IVA', COP(r.ventaNeta)) +
-    kv('IVA', COP(r.ivaValor)) + kv('Utilidad por unidad', COP(r.utilidad)) +
+  d.innerHTML = kv('Costo sin impuestos', COP(r.costoNeto)) + kv('Precio sin impuestos', COP(r.ventaNeta)) +
+    kv('IVA', COP(r.ivaValor)) + (r.icoValor > 0 ? kv('Impoconsumo', COP(r.icoValor)) : '') + kv('Utilidad por unidad', COP(r.utilidad)) +
     kv('Margen real', PCT(r.margenReal)) + kv('Markup real', PCT(r.markupReal)) +
     kv('Antes de redondear', COP(r.pvpExacto));
 }
 
-$('iva').value = st.iva; $('valor').value = st.valor; $('paso').value = st.paso; $('dir').value = st.dir;
-seg('segInc', 'inc'); seg('segMet', 'metodo');
+$('iva').value = st.iva; $('ico').value = st.ico; $('valor').value = st.valor; $('paso').value = st.paso; $('dir').value = st.dir;
+seg('segInc', 'inc'); seg('segIco', 'incIco'); seg('segMet', 'metodo');
 ['costo', 'valor'].forEach((id) => $(id).oninput = () => { if (id === 'valor') st.valor = $('valor').value; save(); render(); });
-['iva', 'paso', 'dir'].forEach((id) => $(id).onchange = () => { st[id] = $(id).value; save(); render(); });
+['iva', 'ico', 'paso', 'dir'].forEach((id) => $(id).onchange = () => { st[id] = $(id).value; save(); render(); });
 
 // Catálogo Siigo opcional: window.CATALOGO = [[codigo, nombre, iva, precioActual], ...]
 if (window.CATALOGO && window.CATALOGO.length) {

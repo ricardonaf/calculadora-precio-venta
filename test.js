@@ -19,6 +19,13 @@ r = calcular({ costo: 2000, costoIncluyeIva: false, iva: 5, metodo: 'margen', va
 assert.strictEqual(redondear(1600, 50, 'up'), 1600); assert.strictEqual(redondear(1601, 50, 'up'), 1650);
 assert.strictEqual(redondear(1624, 50, 'near'), 1600); assert.strictEqual(redondear(1625, 50, 'near'), 1650);
 assert.strictEqual(redondear(1649, 50, 'down'), 1600);
+// impoconsumo 8 % + IVA 0: costo 1080 con impoconsumo -> neto 1000; markup 20 % -> 1200 * 1.08 = 1296
+r = calcular({ costo: 1080, costoIncluyeIva: false, costoIncluyeIco: true, iva: 0, ico: 8, metodo: 'markup', valor: 20, paso: 1, dir: 'near' });
+near(r.costoNeto, 1000, 'neto ico'); assert.strictEqual(r.pvp, 1296); near(r.icoValor, 96, 'ico valor');
+// costo sin impoconsumo, precio lo suma: 1000 +20 % = 1200 -> 1296
+r = calcular({ costo: 1000, costoIncluyeIva: false, costoIncluyeIco: false, iva: 0, ico: 8, metodo: 'markup', valor: 20, paso: 1, dir: 'near' }); assert.strictEqual(r.pvp, 1296);
+// IVA 19 + ico 8, ambos incluidos en el costo 1270 -> neto 1000
+r = calcular({ costo: 1270, costoIncluyeIva: true, costoIncluyeIco: true, iva: 19, ico: 8, metodo: 'markup', valor: 0, paso: 1, dir: 'near' }); near(r.costoNeto, 1000, 'neto ambos'); assert.strictEqual(r.pvp, 1270);
 // errores
 assert(calcular({ costo: 0, iva: 19, metodo: 'margen', valor: 20, paso: 50, dir: 'up' }).error);
 assert(calcular({ costo: 100, iva: 19, metodo: 'margen', valor: 100, paso: 50, dir: 'up' }).error);
