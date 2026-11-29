@@ -17,63 +17,61 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Calculadora de precio de venta · El Agrado</title>
 <style>
-:root{--v:#12307a;--vc:#e8edf8;--y:#fdc800;--rojo:#e30613;--g:#f4f5f4;--t:#1d2421;--m:#66706b;--r:#e30613;--b:#d5dbd8}
+:root{--v:#12307a;--vc:#e8edf8;--y:#fdc800;--g:#f4f5f4;--t:#1d2421;--m:#66706b;--r:#e30613;--b:#d5dbd8}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--g);color:var(--t);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:640px;margin:0 auto;padding:12px}
-h1{font-size:20px;margin:6px 0 12px;color:var(--v)}
-.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:14px;color:var(--m);margin:10px 0 4px}
-label:first-child{margin-top:0}
-input,select,button{font:inherit;width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:#fff;color:var(--t)}
+body{margin:0;font:16px/1.3 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--g);color:var(--t);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:8px 10px}
+header{display:flex;align-items:center;gap:10px;padding-bottom:6px;margin-bottom:8px;border-bottom:3px solid var(--y)}
+header img{display:block;width:104px;height:auto;flex:none}
+h1{font-size:16px;line-height:1.2;margin:0;color:var(--v)}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+label{display:block;font-size:12px;color:var(--m);margin:6px 0 2px}
+.card>label:first-child,.row>div>label:first-child{margin-top:0}
+input,select,button{font:inherit;font-size:15px;width:100%;padding:8px 10px;height:38px;border:1px solid var(--b);border-radius:9px;background:#fff;color:var(--t)}
 input:focus,select:focus{outline:2px solid var(--v)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row2{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:stretch}
-.row2 .seg button{font-size:14px;padding:8px 4px}
-.row2 select{height:100%}
-.seg{display:flex;border:1px solid var(--b);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0;flex:1;padding:11px 6px;background:#fff;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.row:first-child{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.seg{display:flex;height:38px;border:1px solid var(--b);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;padding:0 4px;height:100%;background:#fff;font-size:14px}
 .seg button.on{background:var(--v);color:#fff}
 .res{background:var(--vc);border-color:#b7c4e6}
-.logo{width:100%;max-width:300px;margin:4px auto 10px}
-.logo img{display:block;width:100%;height:auto}
-h1{border-bottom:3px solid var(--y);padding-bottom:6px}
-.big{font-size:38px;font-weight:700;color:var(--v);line-height:1.1}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #b7c4e6;font-size:15px}
+.rl{font-size:12px;color:var(--m)}
+.big{font-size:34px;font-weight:700;color:var(--v);line-height:1.1}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #b7c4e6;font-size:14px}
 .kv:last-child{border:0}
 .kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.warn{color:var(--r);font-size:14px;margin-top:8px}
-.hint{color:var(--m);font-size:13px;margin-top:6px}
-#lista{margin-top:6px;border:1px solid var(--b);border-radius:10px;max-height:260px;overflow:auto;display:none}
-#lista div{padding:10px 12px;border-bottom:1px solid var(--g);font-size:15px}
+.warn{color:var(--r);font-size:13px;margin-top:6px}
+.hint{color:var(--m);font-size:12px;margin-top:6px}
+#lista{margin-top:6px;border:1px solid var(--b);border-radius:9px;max-height:40vh;overflow:auto;display:none}
+#lista div{padding:8px 10px;border-bottom:1px solid var(--g);font-size:14px}
 #lista div:active{background:var(--vc)}
 #lista small{color:var(--m)}
-.sel{margin-top:8px;padding:8px 12px;background:var(--vc);border-radius:10px;font-size:14px;display:none}
-footer{text-align:center;color:var(--m);font-size:13px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--b)}
+.sel{margin-top:6px;padding:6px 10px;background:var(--vc);border-radius:9px;font-size:13px;display:none}
+footer{text-align:center;color:var(--m);font-size:12px;margin:12px 0 6px;padding-top:8px;border-top:1px solid var(--b)}
 footer b{color:var(--v)}
 </style>
 </head>
 <body>
 <main>
-<div class="logo" role="img" aria-label="El Agrado"><img src="logo.jpg" alt=""></div>
-<h1>Calculadora de precio de venta</h1>
-
-<div class="card" id="cardBuscar" style="display:none">
-  <label for="q">Buscar en catálogo Siigo (opcional)</label>
-  <input id="q" type="search" placeholder="Nombre o código…" autocomplete="off">
-  <div id="lista"></div>
-  <div class="sel" id="sel"></div>
-</div>
+<header>
+  <img src="logo.jpg" alt="El Agrado">
+  <h1>Calculadora de<br>precio de venta</h1>
+</header>
 
 <div class="card">
+  <div id="cardBuscar" style="display:none;margin-bottom:6px">
+    <input id="q" type="search" placeholder="Buscar en catálogo Siigo (opcional): nombre o código" autocomplete="off" aria-label="Buscar en catálogo Siigo">
+    <div id="lista"></div>
+    <div class="sel" id="sel"></div>
+  </div>
   <div class="row">
     <div><label for="costo">Costo de compra ($)</label>
       <input id="costo" inputmode="decimal" placeholder="Ej. 4.200" autocomplete="off"></div>
     <div><label for="cant">Unidades por paquete</label>
-      <input id="cant" inputmode="decimal" placeholder="1" autocomplete="off"></div>
+      <input id="cant" inputmode="decimal" placeholder="1 (ya es unidad)" autocomplete="off"></div>
   </div>
-  <div class="hint" id="hintCant">El costo se divide entre las unidades del paquete. Déjalo vacío si el costo ya es por unidad.</div>
-  <label>IVA: tarifa del producto y si el costo digitado lo incluye</label>
+  <label>IVA: tarifa y si el costo digitado lo incluye</label>
   <div class="row2">
     <select id="iva" aria-label="Tarifa de IVA"><option value="19">IVA 19 %</option><option value="5">IVA 5 %</option><option value="0">IVA 0 %</option></select>
     <div class="seg" id="segInc"><button data-v="0">Sin IVA</button><button data-v="1">Con IVA</button></div>
@@ -84,9 +82,10 @@ footer b{color:var(--v)}
     <div class="seg" id="segIco"><button data-v="0">Sin impoc.</button><button data-v="1">Con impoc.</button></div>
   </div>
   <label for="valor" id="lblValor">Margen deseado (%)</label>
-  <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off">
-  <label>Método de ganancia</label>
-  <div class="seg" id="segMet"><button data-v="margen">Margen sobre precio</button><button data-v="markup">Markup sobre costo</button></div>
+  <div class="row2">
+    <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off">
+    <div class="seg" id="segMet"><button data-v="margen">Margen s/ precio</button><button data-v="markup">Markup s/ costo</button></div>
+  </div>
   <div class="row">
     <div><label for="paso">Redondear a</label>
       <select id="paso"><option value="1">$1</option><option value="50">$50</option><option value="100">$100</option><option value="500">$500</option><option value="1000">$1.000</option></select></div>
@@ -96,12 +95,12 @@ footer b{color:var(--v)}
 </div>
 
 <div class="card res" id="res">
-  <div class="hint">Precio de venta al público (impuestos incluidos)</div>
+  <div class="rl">Precio de venta al público (impuestos incluidos)</div>
   <div class="big" id="pvp">—</div>
-  <div id="detalle" style="margin-top:10px"></div>
+  <div id="detalle" style="margin-top:6px"></div>
   <div class="warn" id="aviso"></div>
 </div>
-<p class="hint">Los ajustes (IVA, método, margen, redondeo) se recuerdan en este dispositivo. Información confidencial de El Agrado.</p>
+<p class="hint">Los ajustes se recuerdan en este dispositivo. Información confidencial de El Agrado.</p>
 <footer>
   <div>Desarrollada por <b>Ricardo Cardona Fuentes</b></div>
   <div>para Comercializadora El Agrado Ibagué S.A.S. · © 2026</div>
