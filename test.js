@@ -26,6 +26,13 @@ near(r.costoNeto, 1000, 'neto ico'); assert.strictEqual(r.pvp, 1296); near(r.ico
 r = calcular({ costo: 1000, costoIncluyeIva: false, costoIncluyeIco: false, iva: 0, ico: 8, metodo: 'markup', valor: 20, paso: 1, dir: 'near' }); assert.strictEqual(r.pvp, 1296);
 // IVA 19 + ico 8, ambos incluidos en el costo 1270 -> neto 1000
 r = calcular({ costo: 1270, costoIncluyeIva: true, costoIncluyeIco: true, iva: 19, ico: 8, metodo: 'markup', valor: 0, paso: 1, dir: 'near' }); near(r.costoNeto, 1000, 'neto ambos'); assert.strictEqual(r.pvp, 1270);
+// paquete: costo 12000 por 12 unidades -> 1000 por unidad; markup 20 %, IVA 0 -> 1200
+r = calcular({ costo: 12000, cantidad: 12, costoIncluyeIva: false, iva: 0, metodo: 'markup', valor: 20, paso: 1, dir: 'near' });
+near(r.costoUnidad, 1000, 'costo unidad'); assert.strictEqual(r.pvp, 1200);
+// paquete con IVA incluido: 14280 / 12 = 1190 con IVA -> neto 1000 -> 1300*1.19=1547
+r = calcular({ costo: 14280, cantidad: 12, costoIncluyeIva: true, iva: 19, metodo: 'markup', valor: 30, paso: 1, dir: 'near' }); near(r.costoNeto, 1000, 'neto paquete'); assert.strictEqual(r.pvp, 1547);
+// sin cantidad = 1
+r = calcular({ costo: 1000, iva: 0, metodo: 'markup', valor: 20, paso: 1, dir: 'near' }); assert.strictEqual(r.pvp, 1200);
 // errores
 assert(calcular({ costo: 0, iva: 19, metodo: 'margen', valor: 20, paso: 50, dir: 'up' }).error);
 assert(calcular({ costo: 100, iva: 19, metodo: 'margen', valor: 100, paso: 50, dir: 'up' }).error);
