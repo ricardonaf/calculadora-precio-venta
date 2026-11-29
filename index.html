@@ -21,18 +21,19 @@
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.3 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--g);color:var(--t);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:640px;margin:0 auto;padding:6px 10px 4px}
-header{display:flex;align-items:center;gap:10px;padding-bottom:6px;margin-bottom:8px;border-bottom:3px solid var(--y)}
-header img{display:block;width:104px;height:auto;flex:none}
+header{display:flex;align-items:center;gap:10px;padding-bottom:4px;margin-bottom:6px;border-bottom:3px solid var(--y)}
+header img{display:block;width:88px;height:auto;flex:none}
 h1{font-size:16px;line-height:1.2;margin:0;color:var(--v)}
-.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:8px}
-label{display:block;font-size:12px;color:var(--m);margin:6px 0 2px}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:6px 10px 8px;margin-bottom:6px}
+.res select{background:#fff}
+label{display:block;font-size:11.5px;color:var(--m);margin:4px 0 1px}
 .card>label:first-child,.row>div>label:first-child{margin-top:0}
-input,select,button{font:inherit;font-size:15px;width:100%;padding:8px 10px;height:38px;border:1px solid var(--b);border-radius:9px;background:#fff;color:var(--t)}
+input,select,button{font:inherit;font-size:15px;width:100%;padding:8px 10px;height:36px;border:1px solid var(--b);border-radius:9px;background:#fff;color:var(--t)}
 input:focus,select:focus{outline:2px solid var(--v)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .row:first-child{margin-top:0}
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-.seg{display:flex;height:38px;border:1px solid var(--b);border-radius:9px;overflow:hidden}
+.seg{display:flex;height:36px;border:1px solid var(--b);border-radius:9px;overflow:hidden}
 .seg button{border:0;border-radius:0;flex:1;padding:0 4px;height:100%;background:#fff;font-size:14px}
 .seg button.on{background:var(--v);color:#fff}
 .res{background:var(--vc);border-color:#b7c4e6}
@@ -47,7 +48,7 @@ input:focus,select:focus{outline:2px solid var(--v)}
 #lista div{padding:8px 10px;border-bottom:1px solid var(--g);font-size:14px}
 #lista div:active{background:var(--vc)}
 #lista small{color:var(--m)}
-.sel{margin-top:6px;padding:6px 10px;background:var(--vc);border-radius:9px;font-size:13px;display:none}
+.sel{margin-top:4px;padding:4px 10px;background:var(--vc);border-radius:9px;font-size:12px;display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer{text-align:center;color:var(--m);font-size:11px;line-height:1.3;margin:4px 0 4px}
 footer b{color:var(--v)}
 </style>
@@ -60,8 +61,8 @@ footer b{color:var(--v)}
 </header>
 
 <div class="card">
-  <div id="cardBuscar" style="display:none;margin-bottom:6px">
-    <input id="q" type="search" placeholder="Buscar en catálogo Siigo (opcional): nombre o código" autocomplete="off" aria-label="Buscar en catálogo Siigo">
+  <div id="cardBuscar" style="display:none;margin-bottom:4px">
+    <input id="q" type="search" placeholder="Buscar producto en catálogo Siigo…" autocomplete="off" aria-label="Buscar en catálogo Siigo">
     <div id="lista"></div>
     <div class="sel" id="sel"></div>
   </div>
@@ -84,19 +85,20 @@ footer b{color:var(--v)}
   <label for="valor" id="lblValor">Margen deseado (%)</label>
   <div class="row2">
     <input id="valor" inputmode="decimal" placeholder="Ej. 25" autocomplete="off">
-    <div class="seg" id="segMet"><button data-v="margen">Margen s/ precio</button><button data-v="markup">Markup s/ costo</button></div>
-  </div>
-  <div class="row">
-    <div><label for="paso">Redondear a</label>
-      <select id="paso"><option value="1">$1</option><option value="50">$50</option><option value="100">$100</option><option value="500">$500</option><option value="1000">$1.000</option></select></div>
-    <div><label for="dir">Sentido</label>
-      <select id="dir"><option value="up">Hacia arriba</option><option value="near">Al más cercano</option><option value="down">Hacia abajo</option></select></div>
+    <div class="seg" id="segMet"><button data-v="margen">Margen</button><button data-v="markup">Markup</button></div>
   </div>
 </div>
 
 <div class="card res" id="res">
   <div class="rl">Precio de venta al público (impuestos incluidos)</div>
   <div class="big" id="pvp">—</div>
+  <div class="row" id="filaRed">
+    <div><label for="paso">Redondear a</label>
+      <select id="paso"><option value="1">$1</option><option value="50">$50</option><option value="100">$100</option><option value="500">$500</option><option value="1000">$1.000</option></select></div>
+    <div><label for="dir">Sentido</label>
+      <select id="dir"><option value="up">Hacia arriba</option><option value="near">Al más cercano</option><option value="down">Hacia abajo</option></select></div>
+  </div>
+
   <div id="detalle" style="margin-top:6px"></div>
   <div class="warn" id="aviso"></div>
 </div>
@@ -164,7 +166,7 @@ function seg(id, key) {
   paint();
 }
 function render() {
-  $('lblValor').textContent = st.metodo === 'margen' ? 'Margen deseado (% del precio)' : 'Markup deseado (% sobre costo)';
+  $('lblValor').textContent = st.metodo === 'margen' ? 'Margen deseado (% del PRECIO de venta)' : 'Markup deseado (% sobre el COSTO)';
   const cantTxt = $('cant').value.trim();
   const r = calcular({ costo: num($('costo').value), cantidad: cantTxt ? num(cantTxt) : 1, costoIncluyeIva: !!st.inc, iva: Number($('iva').value), costoIncluyeIco: !!st.incIco, ico: Number($('ico').value),
     metodo: st.metodo, valor: num($('valor').value), paso: Number($('paso').value), dir: $('dir').value });
@@ -175,9 +177,9 @@ function render() {
   $('pvp').textContent = COP(r.pvp);
   const kv = (a, b) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>';
   d.innerHTML = (r.cantidad > 1 ? kv('COSTO por unidad (costo digitado ÷ ' + String(r.cantidad).replace('.', ',') + ')', COP(r.costoUnidad)) : '') + kv('COSTO de compra sin impuestos', COP(r.costoNeto)) + kv('PRECIO de venta sin impuestos', COP(r.ventaNeta)) +
-    kv('IVA (sobre el PRECIO de venta)', COP(r.ivaValor)) + (r.icoValor > 0 ? kv('Impoconsumo (sobre el PRECIO de venta)', COP(r.icoValor)) : '') + kv('Utilidad por unidad (PRECIO sin impuestos − COSTO)', COP(r.utilidad)) +
+    kv('IVA (sobre el PRECIO de venta)', COP(r.ivaValor)) + (r.icoValor > 0 ? kv('Impoconsumo (sobre el PRECIO de venta)', COP(r.icoValor)) : '') + kv('Utilidad por unidad (PRECIO − COSTO)', COP(r.utilidad)) +
     kv('Margen real (% del PRECIO de venta)', PCT(r.margenReal)) + kv('Markup real (% sobre el COSTO)', PCT(r.markupReal)) +
-    kv('PRECIO de venta antes de redondear (con impuestos)', COP(r.pvpExacto));
+    kv('PRECIO con impuestos, sin redondear', COP(r.pvpExacto));
 }
 
 $('iva').value = st.iva; $('ico').value = st.ico; $('valor').value = st.valor; $('paso').value = st.paso; $('dir').value = st.dir;
